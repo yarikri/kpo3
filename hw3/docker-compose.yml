@@ -1,0 +1,39 @@
+services:
+  store:
+    build:
+      context: .
+      args:
+        SERVICE: store
+    environment:
+      DATA_DIR: /data
+    volumes:
+      - submissions:/data
+
+  analyze:
+    build:
+      context: .
+      args:
+        SERVICE: analyze
+    environment:
+      DATA_DIR: /data
+      STORE_URL: http://store:8081
+    volumes:
+      - reports:/data
+
+  gateway:
+    build:
+      context: .
+      args:
+        SERVICE: gateway
+    environment:
+      STORE_URL: http://store:8081
+      ANALYZE_URL: http://analyze:8082
+    ports:
+      - "8080:8080"
+    depends_on:
+      - store
+      - analyze
+
+volumes:
+  submissions:
+  reports:

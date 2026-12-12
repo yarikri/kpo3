@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Assignment}} · ВышBuild</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f4f8;color:#14213a;font:16px/1.5 system-ui,sans-serif}
+main{width:min(640px,92%);margin:8vh auto}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+strong{font-size:22px;letter-spacing:-1px}
+strong span{color:#315bea}
+article{background:white;border:1px solid #dfe4ee;border-radius:20px;padding:clamp(20px,5vw,40px);overflow-wrap:anywhere}
+h1{font-size:32px;letter-spacing:-1px;margin:12px 0 24px}
+p{padding:18px;border-radius:10px;background:#fff0eb;color:#972911}
+.pass{background:#e2f8ee;color:#086442}
+dl{margin:28px 0 0}
+dt,small{color:#55637e}
+dd{margin:2px 0 16px}
+code{font-size:14px}
+</style>
+<main>
+<header><strong>Выш<span>Build</span></strong><small>Проверка проекта Go</small></header>
+<article>
+<small>{{.Assignment}}</small>
+<h1>{{if .Success}}Проверка пройдена{{else}}Проверка не пройдена{{end}}</h1>
+<p class="{{if .Success}}pass{{end}}"><b>{{.Status}}</b><br>{{.Details}}</p>
+<dl>
+<dt>Студент</dt><dd>{{.Student}}</dd>
+<dt>Время сдачи</dt><dd>{{.Submitted.Format "02.01.2006 · 15:04 UTC"}}</dd>
+<dt>ID сдачи</dt><dd><code>{{.ID}}</code></dd>
+</dl>
+</article>
+</main>
+</html>
