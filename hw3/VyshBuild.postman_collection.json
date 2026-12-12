@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "ВышBuild",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "assignment",
+      "value": "hw3"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Сдать ZIP",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/submissions",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "student",
+              "type": "text",
+              "value": "Анна"
+            },
+            {
+              "key": "assignment",
+              "type": "text",
+              "value": "{{assignment}}"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": null
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set(\"id\", pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Отчёт",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports/{{id}}"
+      }
+    },
+    {
+      "name": "Карточка отчёта",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/reports/{{id}}/view"
+      }
+    },
+    {
+      "name": "Сводка по заданию",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assignments/{{assignment}}/reports"
+      }
+    }
+  ]
+}
